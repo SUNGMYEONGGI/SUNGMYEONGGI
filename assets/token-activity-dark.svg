@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-labelledby="title desc">
-  <title id="title">21,522,137,810 tokens in the last year</title>
-  <desc id="desc">Codex + Claude combined token activity through 2026-12-16. 119 recorded days. Each square is one day and combines the available token counts. Ocean palette: the highest color level means at least 100 million tokens. Outlined squares mean no data.</desc>
+  <title id="title">21,575,549,858 tokens in the last year</title>
+  <desc id="desc">Codex + Claude + Antigravity + OpenCode combined token activity through 2026-12-16. 120 recorded days. Each square is one day and combines the available token counts. Ocean palette: the highest color level means at least 100 million tokens. Outlined squares mean no data.</desc>
   <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #9198a1; font-size: 11px; }</style>
-  <text x="1" y="22" style="font-size:16px;fill:#f0f6fc">21,522,137,810 tokens in the last year</text>
-  <text x="899" y="22" text-anchor="end">Codex + Claude · 119 recorded days</text>
+  <text x="1" y="22" style="font-size:16px;fill:#f0f6fc">21,575,549,858 tokens in the last year</text>
+  <text x="899" y="22" text-anchor="end">Codex + Claude + Antigravity + OpenCode · 120 recorded days</text>
   <rect x="0.5" y="40.5" width="899" height="171" rx="6" fill="#0d1117" stroke="#3d444d"/>
 
 <text x="48" y="63">Dec</text>
@@ -273,7 +273,7 @@
 <rect x="573" y="121" width="12" height="12" rx="2" data-date="2026-08-19" fill="#0d1117" stroke="#3d444d" stroke-opacity="0.5" stroke-width="0.6" data-state="unknown"><title>2026-08-19: no data reported</title></rect>
 <rect x="573" y="136" width="12" height="12" rx="2" data-date="2026-08-20" fill="#0d1117" stroke="#3d444d" stroke-opacity="0.5" stroke-width="0.6" data-state="unknown"><title>2026-08-20: no data reported</title></rect>
 <rect x="573" y="151" width="12" height="12" rx="2" data-date="2026-08-21" fill="#0d1117" stroke="#3d444d" stroke-opacity="0.5" stroke-width="0.6" data-state="unknown"><title>2026-08-21: no data reported</title></rect>
-<rect x="573" y="166" width="12" height="12" rx="2" data-date="2026-08-22" fill="#0d1117" stroke="#3d444d" stroke-opacity="0.5" stroke-width="0.6" data-state="unknown"><title>2026-08-22: no data reported</title></rect>
+<rect x="573" y="166" width="12" height="12" rx="2" data-date="2026-08-22" fill="#0c4a6e" data-tokens="20326" data-level="1"><title>2026-08-22: 20,326 tokens</title></rect>
 <rect x="588" y="76" width="12" height="12" rx="2" data-date="2026-08-23" fill="#0d1117" stroke="#3d444d" stroke-opacity="0.5" stroke-width="0.6" data-state="unknown"><title>2026-08-23: no data reported</title></rect>
 <rect x="588" y="91" width="12" height="12" rx="2" data-date="2026-08-24" fill="#0d1117" stroke="#3d444d" stroke-opacity="0.5" stroke-width="0.6" data-state="unknown"><title>2026-08-24: no data reported</title></rect>
 <rect x="588" y="106" width="12" height="12" rx="2" data-date="2026-08-25" fill="#0d1117" stroke="#3d444d" stroke-opacity="0.5" stroke-width="0.6" data-state="unknown"><title>2026-08-25: no data reported</title></rect>
@@ -383,11 +383,11 @@
 <rect x="813" y="91" width="12" height="12" rx="2" data-date="2026-12-07" fill="#67e8f9" data-tokens="177817407" data-level="4"><title>2026-12-07: 177,817,407 tokens</title></rect>
 <rect x="813" y="106" width="12" height="12" rx="2" data-date="2026-12-08" fill="#0ea5e9" data-tokens="94976940" data-level="3"><title>2026-12-08: 94,976,940 tokens</title></rect>
 <rect x="813" y="121" width="12" height="12" rx="2" data-date="2026-12-09" fill="#67e8f9" data-tokens="275193635" data-level="4"><title>2026-12-09: 275,193,635 tokens</title></rect>
-<rect x="813" y="136" width="12" height="12" rx="2" data-date="2026-12-10" fill="#0ea5e9" data-tokens="90368814" data-level="3"><title>2026-12-10: 90,368,814 tokens</title></rect>
-<rect x="813" y="151" width="12" height="12" rx="2" data-date="2026-12-11" fill="#0ea5e9" data-tokens="71273151" data-level="3"><title>2026-12-11: 71,273,151 tokens</title></rect>
-<rect x="813" y="166" width="12" height="12" rx="2" data-date="2026-12-12" fill="#67e8f9" data-tokens="514925575" data-level="4"><title>2026-12-12: 514,925,575 tokens</title></rect>
-<rect x="828" y="76" width="12" height="12" rx="2" data-date="2026-12-13" fill="#67e8f9" data-tokens="234246078" data-level="4"><title>2026-12-13: 234,246,078 tokens</title></rect>
-<rect x="828" y="91" width="12" height="12" rx="2" data-date="2026-12-14" fill="#67e8f9" data-tokens="448885299" data-level="4"><title>2026-12-14: 448,885,299 tokens</title></rect>
+<rect x="813" y="136" width="12" height="12" rx="2" data-date="2026-12-10" fill="#67e8f9" data-tokens="107076118" data-level="4"><title>2026-12-10: 107,076,118 tokens</title></rect>
+<rect x="813" y="151" width="12" height="12" rx="2" data-date="2026-12-11" fill="#0ea5e9" data-tokens="78211831" data-level="3"><title>2026-12-11: 78,211,831 tokens</title></rect>
+<rect x="813" y="166" width="12" height="12" rx="2" data-date="2026-12-12" fill="#67e8f9" data-tokens="541506739" data-level="4"><title>2026-12-12: 541,506,739 tokens</title></rect>
+<rect x="828" y="76" width="12" height="12" rx="2" data-date="2026-12-13" fill="#67e8f9" data-tokens="235667789" data-level="4"><title>2026-12-13: 235,667,789 tokens</title></rect>
+<rect x="828" y="91" width="12" height="12" rx="2" data-date="2026-12-14" fill="#67e8f9" data-tokens="450628162" data-level="4"><title>2026-12-14: 450,628,162 tokens</title></rect>
 <rect x="828" y="106" width="12" height="12" rx="2" data-date="2026-12-15" fill="#0369a1" data-tokens="26871392" data-level="2"><title>2026-12-15: 26,871,392 tokens</title></rect>
 <rect x="828" y="121" width="12" height="12" rx="2" data-date="2026-12-16" fill="#0d1117" stroke="#3d444d" stroke-opacity="0.5" stroke-width="0.6" data-state="unknown"><title>2026-12-16: no data reported</title></rect>
 <rect x="828" y="136" width="12" height="12" rx="2" data-date="2026-12-17" fill="none" data-state="outside-window"/>
