@@ -1,0 +1,38 @@
+name: Update profile cards
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 */6 * * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: token-grass  # shares the token-assets branch with the grass job
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Generate light and dark cards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/render_cards.py --output "$RUNNER_TEMP/card-output"
+      - name: Publish generated images
+        env:
+          TOKEN_OUTPUT: ${{ runner.temp }}/card-output
+          TOKEN_PUBLISH: ${{ runner.temp }}/card-publish
+          PUBLISH_LABEL: profile cards
+        run: bash scripts/publish_assets.sh
+      # GitHub disables scheduled workflows after 60 days without repo activity.
+      - name: Keep workflow enabled
+        if: always()
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/profile-cards.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
