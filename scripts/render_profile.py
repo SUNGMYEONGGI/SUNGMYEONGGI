@@ -13,7 +13,7 @@ import tempfile
 import urllib.request
 from zoneinfo import ZoneInfo
 
-from token_data import MAX_BYTES, validate
+from token_data import MAX_BYTES, count, day, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 PALETTES = {
@@ -43,19 +43,30 @@ def grid_dates(today):
     return [start + timedelta(days=i) for i in range(53 * 7)]
 
 
-def render_grass(data, theme, *, today=None, now=None):
+def merge_extras(days, extras):
+    """Add other agents' day maps (Gemini, Antigravity, ...) on top of Codex + Claude."""
+    merged = dict(days)
+    for values in extras.values():
+        for key, value in values.items():
+            merged[day(key)] = merged.get(key, 0) + count(value)
+    return dict(sorted(merged.items()))
+
+
+def render_grass(data, theme, *, today=None, now=None, extras=None):
     data = validate(data)
+    extras = extras or {}
     now = now or datetime.now(timezone.utc)
     today = today or (now.astimezone(ZoneInfo("Asia/Seoul")).date() - timedelta(days=1))
     cutoff = today - timedelta(days=364)
-    days = data["days"]
+    days = merge_extras(data["days"], extras)
     observed = {key: value for key, value in days.items() if cutoff <= date.fromisoformat(key) <= today}
     total = sum(observed.values())
     p = PALETTES[theme]
     updated = datetime.fromisoformat(data["updatedAt"].replace("Z", "+00:00")).astimezone(timezone.utc)
     stale = now - updated > timedelta(hours=48)
     title = f"{total:,} tokens in the last year"
-    label = "Codex + Claude" if data["schemaVersion"] == 2 else "Codex"
+    label = " + ".join(["Codex", "Claude"] if data["schemaVersion"] == 2 else ["Codex"])
+    label += "".join(f" + {name}" for name in extras)
     result = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-labelledby="title desc">
   <title id="title">{title}</title>
   <desc id="desc">{label} combined token activity through {today.isoformat()}. {len(observed)} recorded days. Each square is one day and combines the available token counts. Ocean palette: the highest color level means at least 100 million tokens. Outlined squares mean no data.</desc>
@@ -112,6 +123,25 @@ def load_url(url):
     return validate(json.loads(payload))
 
 
+EXTRAS_FILE = "agent-activity.json"
+EXTRA_NAMES = {"gemini": "Gemini", "antigravity": "Antigravity", "copilot": "Copilot", "opencode": "OpenCode"}
+
+
+def load_extras(url):
+    """Optional sibling file written by the Mac usage job. Missing or invalid means no extras."""
+    request = urllib.request.Request(url.replace("token-activity.json", EXTRAS_FILE),
+                                     headers={"User-Agent": "token-profile/1.0", "Cache-Control": "no-cache"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = json.loads(response.read(MAX_BYTES + 1))
+        sources = payload["sources"]
+        return {EXTRA_NAMES.get(name, name.capitalize()): {day(k): count(v) for k, v in values.items()}
+                for name, values in sorted(sources.items(), key=lambda kv: -sum(kv[1].values())) if values}
+    except Exception as exc:  # extras must never block the Codex + Claude grass
+        print(f"Skipped {EXTRAS_FILE}: {exc}")
+        return {}
+
+
 def write_atomic(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=".svg-")
@@ -136,12 +166,14 @@ def main():
     if args.input and args.input.stat().st_size > MAX_BYTES:
         raise ValueError("Input exceeds size limit.")
     data = validate(json.loads(args.input.read_text())) if args.input else load_url(args.gist_url)
+    extras = {} if args.input else load_extras(args.gist_url)
     now = datetime.now(timezone.utc)
     # Validate and generate both themes before touching either last-good file.
-    outputs = {theme: render_grass(data, theme, today=args.today, now=now) for theme in PALETTES}
+    outputs = {theme: render_grass(data, theme, today=args.today, now=now, extras=extras) for theme in PALETTES}
     for theme, svg in outputs.items():
         write_atomic(args.output / f"token-activity-{theme}.svg", svg)
-    print(f"Rendered light/dark token activity from {len(data['days'])} recorded days.")
+    print(f"Rendered light/dark token activity from {len(data['days'])} recorded days"
+          f"{' plus ' + ', '.join(extras) if extras else ''}.")
 
 
 if __name__ == "__main__":
